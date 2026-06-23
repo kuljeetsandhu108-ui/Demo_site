@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BRO University | High-Performance Cyber</title>
+    
+    <!-- Extreme Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === LIQUID CYBER-GLASS VARIABLES === */
+        :root {
+            --bg-void: #030305;
+            --text-main: #ffffff;
+            --text-muted: #a0a8cc;
+            
+            /* Extreme Color Palette */
+            --neon-magenta: #ff0055;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #7000ff;
+            --neon-yellow: #ffde00;
+            
+            /* Glass properties */
+            --glass-panel: rgba(10, 12, 20, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(0, 240, 255, 0.25);
+            
+            --bezier-extreme: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* === RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            /* Hide system cursor on desktop, restored for mobile in media queries */
+            cursor: none; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === HARDWARE ACCELERATED MESH BACKGROUND === */
+        .aurora-bg {
+            position: fixed; inset: -50%; z-index: -2; pointer-events: none;
+            background: 
+                radial-gradient(circle at 50% 50%, var(--neon-purple), transparent 60%),
+                radial-gradient(circle at 80% 20%, var(--neon-cyan), transparent 50%),
+                radial-gradient(circle at 20% 80%, var(--neon-magenta), transparent 50%);
+            background-size: 200% 200%;
+            filter: blur(120px) opacity(0.35);
+            animation: aurora-shift 20s ease-in-out infinite alternate;
+            transform-origin: center;
+            /* GPU Acceleration */
+            will-change: transform;
+            transform: translateZ(0); 
+        }
+        @keyframes aurora-shift {
+            0% { transform: rotate(0deg) scale(1) translateZ(0); }
+            50% { transform: rotate(180deg) scale(1.2) translateZ(0); }
+            100% { transform: rotate(360deg) scale(1) translateZ(0); }
+        }
+        
+        .noise {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.03;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* === CUSTOM FLUID CURSOR === */
+        #cursor-dot {
+            width: 8px; height: 8px; background: var(--neon-cyan);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+            box-shadow: 0 0 20px var(--neon-cyan);
+            will-change: transform;
+        }
+        #cursor-ring {
+            width: 40px; height: 40px; border: 2px solid var(--neon-magenta);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998;
+            transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+            will-change: transform;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; }
+        .text-fluid-gradient {
+            background: linear-gradient(270deg, var(--neon-magenta), var(--neon-purple), var(--neon-cyan), var(--neon-yellow));
+            background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: gradient-flow 6s ease infinite;
+        }
+        @keyframes gradient-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* === NAVIGATION === */
+        header {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%); width: 85%; max-width: 1400px;
+            padding: 15px 35px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 12, 20, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 100px; z-index: 1000;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); transition: 0.5s;
+        }
+        .brand { font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; display: flex; align-items: center; gap: 10px;}
+        nav ul { display: flex; gap: 40px; }
+        nav ul li a { font-size: 0.95rem; font-weight: 600; letter-spacing: 1.5px; color: var(--text-muted); text-decoration: none; position: relative; transition: 0.3s; text-transform: uppercase;}
+        nav ul li a:hover { color: var(--neon-cyan); }
+        
+        /* Magnetic Button Base */
+        .btn-magnetic {
+            position: relative; display: inline-flex; justify-content: center; align-items: center;
+            padding: 15px 35px; border-radius: 100px; font-family: 'Space Grotesk'; font-weight: 700;
+            font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+            border: none; outline: none; background: transparent; overflow: hidden;
+            color: #fff; z-index: 1; transition: transform 0.2s cubic-bezier(0.3, 0, 0, 1);
+        }
+        .btn-glow {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-magenta));
+            box-shadow: 0 10px 30px rgba(255, 0, 85, 0.4);
+        }
+        .btn-glow::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            opacity: 0; z-index: -1; transition: 0.4s;
+        }
+        .btn-glow:hover::before { opacity: 1; }
+
+        /* === HERO SECTION === */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: space-between;
+            padding: 180px 10% 100px; position: relative; z-index: 10; max-width: 1600px; margin: 0 auto;
+        }
+        .hero-content { max-width: 750px; position: relative; z-index: 2; }
+        
+        .pill-badge {
+            display: inline-flex; align-items: center; gap: 10px; padding: 8px 24px;
+            background: rgba(0, 240, 255, 0.08); border: 1px solid var(--glass-highlight);
+            border-radius: 50px; font-family: 'Space Grotesk'; font-size: 0.85rem; font-weight: 700;
+            color: var(--neon-cyan); margin-bottom: 35px; letter-spacing: 2px;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15); text-transform: uppercase;
+        }
+        .pill-badge i { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px var(--neon-cyan)); } 50% { opacity: 0.4; filter: none; } }
+        
+        .hero h1 { font-size: 6rem; line-height: 0.95; margin-bottom: 35px; letter-spacing: -2px; }
+        .hero p { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 45px; font-weight: 300; line-height: 1.6; max-width: 650px; }
+        .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+
+        /* HYPER-ANIMATED SVG: The Quantum Astro-Bot */
+        .hero-visual { width: 500px; height: 500px; position: relative; perspective: 1000px; }
+        .astro-svg { 
+            width: 100%; height: 100%; filter: drop-shadow(0 20px 40px rgba(112, 0, 255, 0.4)); 
+            animation: float-main 8s ease-in-out infinite; 
+            will-change: transform;
+        }
+        .astro-head { animation: float-sub 6s ease-in-out infinite reverse; transform-origin: bottom center; }
+        .astro-arm-l { animation: float-arm 5s ease-in-out infinite; transform-origin: top right; }
+        .astro-arm-r { animation: float-arm 7s ease-in-out infinite reverse; transform-origin: top left; }
+        .neural-core { animation: core-pulse 2s infinite alternate, spin 10s linear infinite; transform-origin: center; }
+
+        @keyframes float-main { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(2deg); } }
+        @keyframes float-sub { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        @keyframes float-arm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+        @keyframes core-pulse { 0% { transform: scale(0.9); filter: drop-shadow(0 0 10px var(--neon-cyan)); } 100% { transform: scale(1.1); filter: drop-shadow(0 0 30px var(--neon-cyan)); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* === BENTO BOX GRID === */
+        .section { padding: 120px 10%; position: relative; z-index: 10; max-width: 1600px; margin: 0 auto;}
+        .section-head { margin-bottom: 70px; }
+        .section-head h2 { font-size: 4rem; line-height: 1; letter-spacing: -2px; margin-bottom: 20px;}
+        .section-head p { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; line-height: 1.6;}
+
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 350px; gap: 25px; }
+        
+        .glass-card {
+            background: var(--glass-panel); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 30px; padding: 45px;
+            position: relative; overflow: hidden; display: flex; flex-direction: column;
+            justify-content: center; transform-style: preserve-3d; transition: border 0.3s, box-shadow 0.3s;
+        }
+        .glass-card::before {
+            content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent); pointer-events: none;
+        }
+        .glass-card:hover { border-color: var(--glass-highlight); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--glass-highlight); }
+        
+        .card-neuro { grid-column: span 8; background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(112, 0, 255, 0.05)); }
+        .card-sparky { grid-column: span 4; display: flex; align-items: center; justify-content: center; }
+        .card-research { grid-column: span 4; background: linear-gradient(135deg, rgba(255, 222, 0, 0.05), transparent); }
+        .card-ai { grid-column: span 4; }
+        .card-semi { grid-column: span 4; }
+
+        .card-badge { font-family: 'Space Grotesk'; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; font-weight: 700;}
+        .glass-card h3 { font-size: 2.5rem; margin-bottom: 15px; z-index: 2; transform: translateZ(30px); }
+        .glass-card p { color: var(--text-muted); z-index: 2; transform: translateZ(20px); font-size: 1.15rem; line-height: 1.6;}
+
+        /* Sparky Graphic */
+        .sparky-svg { width: 160px; filter: drop-shadow(0 0 30px rgba(255, 0, 85, 0.3)); transform: translateZ(40px); will-change: transform;}
+        .fire-body { animation: burn 1.5s infinite alternate; transform-origin: bottom; }
+        .fire-eye { animation: blink 4s infinite; transform-origin: center; }
+        @keyframes burn { 0% { transform: scale(1) skewX(-2deg); } 100% { transform: scaleY(1.05) scaleX(0.95) skewX(2deg); } }
+        @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+
+        /* === CURRICULUM LIST === */
+        .program-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 40px; margin-bottom: 25px; background: var(--glass-panel);
+            border: 1px solid var(--glass-border); border-radius: 20px; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            transition: 0.4s var(--bezier-extreme); cursor: pointer; position: relative; overflow: hidden;
+        }
+        .program-row::before {
+            content: ''; position: absolute; left: 0; top: 0; width: 0; height: 100%;
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), transparent); transition: 0.4s var(--bezier-extreme);
+        }
+        .program-row:hover { transform: translateX(15px); border-color: var(--neon-cyan); box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);}
+        .program-row:hover::before { width: 100%; }
+        
+        .prog-info h3 { font-size: 2.2rem; margin-bottom: 12px; color: var(--text-main); }
+        .prog-meta { display: flex; gap: 20px; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; flex-wrap: wrap;}
+        .prog-arrow { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; font-size: 1.4rem; color: var(--text-main); transition: 0.4s; flex-shrink: 0;}
+        .program-row:hover .prog-arrow { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); transform: rotate(-45deg); box-shadow: 0 0 20px var(--neon-cyan);}
+
+        /* === CTAs === */
+        .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; }
+        .cta-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid var(--glass-border); border-radius: 30px; padding: 50px 40px;
+            text-align: center; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); transition: 0.4s;
+        }
+        .cta-box:hover { border-color: var(--glass-highlight); transform: translateY(-8px); }
+        .cta-box h3 { font-size: 2.2rem; margin-bottom: 20px; }
+        .cta-box p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6;}
+
+        /* === HORIZONTAL ROCKET DIVIDER === */
+        .rocket-track {
+            height: 120px; width: 100%; position: relative; overflow: hidden; display: flex; align-items: center;
+            border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.5);
+        }
+        .rocket-text { position: absolute; left: 50%; transform: translateX(-50%); font-family: 'Space Grotesk'; font-size: 4rem; color: rgba(255,255,255,0.04); white-space: nowrap; font-weight: 900;}
+        .rocket-ship { position: absolute; width: 100px; animation: warp-speed 4s cubic-bezier(0.5, 0, 0.5, 1) infinite; z-index: 2; filter: drop-shadow(0 0 15px var(--neon-magenta)); will-change: transform;}
+        .rocket-trail { position: absolute; height: 3px; background: linear-gradient(90deg, transparent, var(--neon-magenta)); top: 50%; z-index: 1; animation: warp-trail 4s cubic-bezier(0.5, 0, 0.5, 1) infinite; will-change: width, left;}
+        
+        @keyframes warp-speed { 0% { left: -150px; transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { left: 110%; transform: translateY(0); } }
+        @keyframes warp-trail { 0% { left: -150px; width: 0; } 50% { width: 250px; } 100% { left: 110%; width: 0; } }
+
+        /* === FOOTER === */
+        footer { padding: 80px 10% 40px; background: #010102; position: relative; z-index: 10; border-top: 1px solid var(--glass-border); max-width: 1600px; margin: 0 auto;}
+        .foot-flex { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 50px; margin-bottom: 60px;}
+        .foot-brand h2 { font-size: 3rem; margin-bottom: 15px; }
+        .foot-links h4 { color: var(--text-main); font-size: 1.1rem; margin-bottom: 20px; font-family: 'Space Grotesk';}
+        .foot-links ul { list-style: none; }
+        .foot-links ul li { margin-bottom: 12px; }
+        .foot-links ul li a { color: var(--text-muted); text-decoration: none; transition: 0.3s; font-size: 1rem; }
+        .foot-links ul li a:hover { color: var(--neon-magenta); padding-left: 8px; }
+        .foot-bottom { border-top: 1px solid var(--glass-border); padding-top: 25px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; color: var(--text-muted); font-size: 0.9rem;}
+
+        /* === MODAL === */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(3,3,5,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            z-index: 3000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: 0.4s var(--bezier-extreme);
+            padding: 20px;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        
+        .cyber-modal {
+            background: var(--bg-void); border: 1px solid var(--glass-border);
+            width: 100%; max-width: 550px; padding: 40px; border-radius: 24px;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.1), inset 0 0 0 1px var(--glass-highlight);
+            transform: scale(0.9) translateY(30px); transition: 0.4s var(--bezier-extreme);
+            position: relative; overflow: hidden;
+        }
+        .modal-overlay.active .cyber-modal { transform: scale(1) translateY(0); }
+        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; transition: 0.3s; z-index: 10;}
+        .close-btn:hover { color: var(--neon-magenta); transform: rotate(90deg); }
+        
+        .cyber-modal h2 { font-size: 2.2rem; margin-bottom: 10px; position: relative; z-index: 10;}
+        .form-group { margin-bottom: 20px; position: relative; z-index: 10; }
+        .form-group label { display: block; font-family: 'Space Grotesk'; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;}
+        .form-group input {
+            width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+            color: #fff; padding: 15px; font-family: 'Outfit'; font-size: 1rem; border-radius: 8px;
+            outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--neon-cyan); background: rgba(0, 240, 255, 0.05); box-shadow: 0 0 15px rgba(0,240,255,0.1); }
+
+        /* GSAP-like Reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================================================
+           MOBILE OPTIMIZATIONS (The Magic Fix for Performance & Lag)
+           ========================================================================== */
+        
+        /* 1. Turn off custom cursor tracking logic on touch devices */
+        @media (pointer: coarse) {
+            #cursor-dot, #cursor-ring { display: none !important; }
+            body { cursor: auto; }
+            .btn-magnetic { transform: none !important; } /* Stop magnetic math */
+            .tilt-effect { transform: none !important; } /* Stop 3D tilt math */
+        }
+
+        @media (max-width: 1024px) {
+            header { width: 95%; padding: 12px 20px; }
+            nav ul { display: none; } /* Hide links on tablet/mobile */
+            .hero { flex-direction: column; text-align: center; padding-top: 130px; gap: 40px;}
+            .hero h1 { font-size: 4rem; }
+            .hero-btns { justify-content: center; }
+            .bento-grid { display: flex; flex-direction: column; gap: 20px; }
+            .glass-card { min-height: 280px; padding: 30px; }
+            .cta-grid { grid-template-columns: 1fr; gap: 20px;}
+            .program-row { flex-direction: column; align-items: flex-start; gap: 20px; padding: 30px;}
+            .prog-arrow { align-self: flex-end; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 80px 5%; }
+            .hero { padding: 120px 5% 60px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-visual { width: 100%; max-width: 320px; height: 320px; margin: 0 auto; }
+            
+            /* PERFORMANCE KILLERS DISABLED FOR MOBILE GPU: */
+            .noise { display: none; } /* Kills heavy SVG noise texture */
+            .aurora-bg { 
+                filter: blur(60px) opacity(0.2); /* Reduced blur & opacity */
+                animation: none; /* Stops constant background repaints */
+            }
+            .glass-card, header, .program-row, .cta-box {
+                /* Reduce expensive backdrop filters */
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            
+            .section-head h2 { font-size: 2.8rem; }
+            .glass-card h3 { font-size: 2rem; }
+            .prog-info h3 { font-size: 1.8rem; }
+            .rocket-text { font-size: 2.5rem; }
+            .cyber-modal h2 { font-size: 1.8rem; }
+            .cyber-modal { padding: 30px 20px; }
+            
+            .btn-magnetic { padding: 12px 24px; font-size: 0.85rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Extreme Background Engines -->
+    <div class="aurora-bg"></div>
+    <div class="noise"></div>
+
+    <!-- Fluid Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Navigation -->
+    <header id="nav">
+        <div class="brand"><i class="fa-solid fa-layer-group" style="color: var(--neon-cyan);"></i> BRO UNIV</div>
+        <nav>
+            <ul>
+                <li><a href="#roadmap" class="hover-target">Vision</a></li>
+                <li><a href="#programs" class="hover-target">Programs</a></li>
+                <li><a href="#research" class="hover-target">Research</a></li>
+            </ul>
+        </nav>
+        <button class="btn-magnetic btn-glow hover-target" onclick="openModal('Admissions API', 'Initialize your neural sync application.')">Apply Now</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content reveal">
+            <div class="pill-badge"><i class="fa-solid fa-circle-dot"></i> Phase 1 System Online</div>
+            <h1>DECODING THE MIND.<br><span class="text-fluid-gradient">ENGINEERING DATA.</span></h1>
+            <p>BRO University bridges the biological void. An ultra-premium, investor-grade ecosystem producing the world's most capable minds.</p>
+            <div class="hero-btns">
+                <button class="btn-magnetic btn-glow hover-target" onclick="document.getElementById('programs').scrollIntoView();">Access Curriculum</button>
+                <button class="btn-magnetic hover-target" style="border: 1px solid rgba(255,255,255,0.2);" onclick="openModal('Investor Data Room', 'Request secure encrypted access.')">Investor Login</button>
+            </div>
+        </div>
+
+        <!-- Hyper-Animated SVG: Astro-Bot -->
+        <div class="hero-visual reveal" style="transition-delay: 0.1s;">
+            <svg class="astro-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glowing Aura Rings -->
+                <circle cx="200" cy="200" r="150" stroke="rgba(0, 240, 255, 0.1)" stroke-width="2" stroke-dasharray="4 12" />
+                <circle cx="200" cy="200" r="100" stroke="rgba(255, 0, 85, 0.1)" stroke-width="1" />
+                
+                <!-- Head / Helmet -->
+                <g class="astro-head">
+                    <rect x="150" y="80" width="100" height="90" rx="40" fill="var(--bg-void)" stroke="var(--text-main)" stroke-width="4"/>
+                    <rect x="165" y="100" width="70" height="40" rx="20" fill="#000" stroke="var(--neon-cyan)" stroke-width="3"/>
+                    <rect x="180" y="115" width="40" height="10" rx="5" fill="var(--neon-magenta)"/>
+                </g>
+                
+                <!-- Body -->
+                <rect x="140" y="180" width="120" height="110" rx="30" fill="rgba(255,255,255,0.05)" stroke="var(--text-main)" stroke-width="4" backdrop-filter="blur(10px)"/>
+                
+                <!-- Arms -->
+                <path class="astro-arm-l" d="M140 210 Q 80 230 110 280" stroke="var(--text-main)" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <path class="astro-arm-r" d="M260 210 Q 320 230 290 280" stroke="var(--text-main)" stroke-width="12" stroke-linecap="round" fill="none"/>
+                
+                <!-- The Floating Neural Core -->
+                <g class="neural-core">
+                    <path d="M180 220 L220 220 L200 260 Z" fill="var(--neon-cyan)"/>
+                    <path d="M180 220 L220 220 L200 180 Z" fill="var(--neon-purple)"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Strategic Architecture (Bento Box) -->
+    <section class="section" id="roadmap">
+        <div class="section-head reveal">
+            <h2>STRATEGIC ROADMAP</h2>
+            <p>A scalable, phased launch model designed to dominate the future of compute and biology. Phase 1 active.</p>
+        </div>
+        <div class="bento-grid">
+            <!-- Neuro (Active) -->
+            <div class="glass-card card-neuro tilt-effect reveal hover-target">
+                <div class="card-badge">PHASE 01 — ACTIVE DOMAIN</div>
+                <h3>School of Neuroscience</h3>
+                <p>The foundation vertical. Bridging biological intelligence with technological advancement through Brain-Computer Interfaces. Fully scalable architecture.</p>
+            </div>
+            <!-- Sparky Visual -->
+            <div class="glass-card card-sparky tilt-effect reveal">
+                <svg class="sparky-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="fire-body" d="M100 20 C60 60 20 100 20 150 C20 194 55 230 100 230 C144 230 180 194 180 150 C180 100 140 60 100 20 Z" fill="var(--neon-magenta)"/>
+                    <g class="fire-eye">
+                        <circle cx="70" cy="140" r="12" fill="var(--bg-void)"/>
+                        <circle cx="130" cy="140" r="12" fill="var(--bg-void)"/>
+                    </g>
+                </svg>
+            </div>
+            <!-- Research Focus -->
+            <div class="glass-card card-research tilt-effect reveal">
+                <div class="card-badge" style="color: var(--neon-yellow);">ELITE POSITIONING</div>
+                <h3>Global Faculty</h3>
+                <p>Learn directly from foundational researchers. High-fidelity hardware and wet labs ready for deployment.</p>
+            </div>
+            <!-- AI (Soon) -->
+            <div class="glass-card card-ai tilt-effect reveal">
+                <div class="card-badge" style="color: var(--neon-purple);">PHASE 02 — VISION</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Deep Learning and AGI architectures preparing to seamlessly merge with neural wetware via scalable CMS.</p>
+            </div>
+            <!-- Semi (Soon) -->
+            <div class="glass-card card-semi tilt-effect reveal">
+                <div class="card-badge" style="color: var(--neon-cyan);">PHASE 03 — VISION</div>
+                <h3>Semiconductor Science</h3>
+                <p>Hardware is the bottleneck. Quantum chips and nano-fabrication systems preparing for phase launch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rocket Warp Divider -->
+    <div class="rocket-track">
+        <div class="rocket-text">INNOVATION CENTRIC — FUTURE FOCUSED</div>
+        <div class="rocket-trail"></div>
+        <svg class="rocket-ship" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 20 L0 10 L5 20 L0 30 Z" fill="var(--neon-magenta)"/>
+            <rect x="5" y="10" width="70" height="20" rx="10" fill="var(--text-main)"/>
+            <circle cx="60" cy="20" r="4" fill="var(--bg-void)"/>
+            <path d="M70 10 L90 20 L70 30 Z" fill="var(--text-main)"/>
+        </svg>
+    </div>
+
+    <!-- Programs Overview -->
+    <section class="section" id="programs">
+        <div class="section-head reveal">
+            <h2>NEUROSCIENCE TRACKS</h2>
+            <p>Rigorous, multidisciplinary curriculums designed for high-caliber intellects. The Phase 1 primary launch focus.</p>
+        </div>
+        <div class="programs-container reveal">
+            <!-- Row 1 -->
+            <div class="program-row hover-target" onclick="openModal('Bachelors Application', 'Access foundation syllabus.')">
+                <div class="prog-info">
+                    <h3>B.S. Cognitive Neuroscience</h3>
+                    <div class="prog-meta"><span>Bachelors</span> • <span>Future Ready Curriculum</span></div>
+                </div>
+                <div class="prog-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </div>
+            <!-- Row 2 -->
+            <div class="program-row hover-target" onclick="openModal('Masters Application', 'Access advanced syllabus.')">
+                <div class="prog-info">
+                    <h3>M.S. Neural Engineering</h3>
+                    <div class="prog-meta"><span>Masters</span> • <span>Computational Focus</span></div>
+                </div>
+                <div class="prog-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </div>
+            <!-- Row 3 -->
+            <div class="program-row hover-target" onclick="openModal('Ph.D. Proposal', 'Submit abstract.')">
+                <div class="prog-info">
+                    <h3 class="text-fluid-gradient">Ph.D. BCI Architecture</h3>
+                    <div class="prog-meta"><span>Ph.D Track</span> • <span>Hardware Innovation</span></div>
+                </div>
+                <div class="prog-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </div>
+        </div>
+        
+        <!-- High Contrast CTAs -->
+        <div class="cta-grid reveal">
+            <div class="cta-box hover-target">
+                <h3 class="text-fluid-gradient">Student Admissions</h3>
+                <p>We attract high-quality students globally. Begin your rigorous evaluation process and secure your place.</p>
+                <button class="btn-magnetic btn-glow" onclick="openModal('Admissions Inquiry Form', 'Submit details for automation readiness.')">Apply Now</button>
+            </div>
+            <div class="cta-box hover-target">
+                <h3 style="color: var(--neon-cyan);">Strategic Investors</h3>
+                <p>Partner with us as we scale the multi-disciplinary technology ecosystem. Access the expansion roadmap.</p>
+                <button class="btn-magnetic" style="border: 1px solid var(--neon-cyan);" onclick="openModal('Investor Call-to-Action', 'Access the secure vision roadmap.')">View Roadmap</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="foot-flex reveal">
+            <div class="foot-brand">
+                <h2><i class="fa-solid fa-layer-group" style="color: var(--neon-cyan);"></i> BRO UNIV</h2>
+                <p style="color: var(--text-muted); max-width: 350px; line-height: 1.6;">An elite, research-driven institution positioning at the apex of bio-technology and compute. Architected for scalable growth.</p>
+            </div>
+            <div class="foot-links">
+                <h4>Academics</h4>
+                <ul>
+                    <li><a href="#" class="hover-target">Neuroscience (Active)</a></li>
+                    <li><a href="#" class="hover-target">AI (Coming Soon)</a></li>
+                    <li><a href="#" class="hover-target">Semiconductors (Soon)</a></li>
+                </ul>
+            </div>
+            <div class="foot-links">
+                <h4>Ecosystem</h4>
+                <ul>
+                    <li><a href="#" class="hover-target">Founding Faculty</a></li>
+                    <li><a href="#" class="hover-target">Investor Roadmap</a></li>
+                    <li><a href="#" class="hover-target">Global Placements</a></li>
+                </ul>
+            </div>
+            <div class="foot-links">
+                <h4>Access Points</h4>
+                <ul>
+                    <li><button class="btn-magnetic btn-glow hover-target" style="padding: 10px 20px; font-size: 0.8rem;" onclick="openModal('Future Student Portal', 'Enter credentials')">Portal Login</button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bottom reveal">
+            <div>&copy; 2026 BRO UNIVERSITY. INVESTOR-GRADE DESIGN.</div>
+            <div>STATUS: ONLINE & READY</div>
+        </div>
+    </footer>
+
+    <!-- Glass Cyber Modal (Lead Capture Automation Readiness) -->
+    <div class="modal-overlay" id="dynamic-modal">
+        <div class="cyber-modal">
+            <i class="fa-solid fa-xmark close-btn" onclick="closeModal()"></i>
+            <h2 id="modal-title" class="text-fluid-gradient">SYSTEM LOGIN</h2>
+            <p id="modal-desc" style="color: var(--text-muted); margin-bottom: 30px;">Initialize connection protocols for lead capture.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Lead successfully captured. Data injected into CRM automation flow.'); closeModal();">
+                <div class="form-group">
+                    <label>Full Legal Designation</label>
+                    <input type="text" placeholder="e.g. Dr. Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Secure Comms Link (Email)</label>
+                    <input type="email" placeholder="jane@network.net" required>
+                </div>
+                <button type="submit" class="btn-magnetic btn-glow hover-target" style="width: 100%; padding: 18px;">Transmit Data</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === CRAZY JAVASCRIPT PHYSICS === -->
+    <script>
+        // Check for touch devices to disable heavy JS rendering
+        const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+        // 1. FLUID CUSTOM CURSOR (Desktop Only)
+        if (!isTouchDevice) {
+            const cursorDot = document.getElementById("cursor-dot");
+            const cursorRing = document.getElementById("cursor-ring");
+            const hoverTargets = document.querySelectorAll(".hover-target, .btn-magnetic");
+            
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let ringX = mouseX;
+            let ringY = mouseY;
+            
+            window.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+            });
+            
+            function animateCursor() {
+                let dx = mouseX - ringX;
+                let dy = mouseY - ringY;
+                ringX += dx * 0.15;
+                ringY += dy * 0.15;
+                cursorRing.style.transform = `translate3d(${ringX - 20}px, ${ringY - 20}px, 0)`;
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            hoverTargets.forEach(target => {
+                target.addEventListener("mouseenter", () => {
+                    cursorRing.style.width = "60px";
+                    cursorRing.style.height = "60px";
+                    cursorRing.style.marginLeft = "-10px";
+                    cursorRing.style.marginTop = "-10px";
+                    cursorRing.style.borderColor = "var(--neon-cyan)";
+                    cursorRing.style.backgroundColor = "rgba(0, 240, 255, 0.1)";
+                });
+                target.addEventListener("mouseleave", () => {
+                    cursorRing.style.width = "40px";
+                    cursorRing.style.height = "40px";
+                    cursorRing.style.marginLeft = "0px";
+                    cursorRing.style.marginTop = "0px";
+                    cursorRing.style.borderColor = "var(--neon-magenta)";
+                    cursorRing.style.backgroundColor = "transparent";
+                });
+            });
+
+            // 2. MAGNETIC BUTTON PHYSICS
+            const magneticBtns = document.querySelectorAll('.btn-magnetic');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', function(e) {
+                    const position = btn.getBoundingClientRect();
+                    const x = e.clientX - position.left - position.width / 2;
+                    const y = e.clientY - position.top - position.height / 2;
+                    btn.style.transform = `translate3d(${x * 0.3}px, ${y * 0.5}px, 0)`;
+                });
+                btn.addEventListener('mouseout', function(e) {
+                    btn.style.transform = 'translate3d(0px, 0px, 0)';
+                });
+            });
+
+            // 3. 3D TILT PHYSICS FOR BENTO CARDS
+            const tiltCards = document.querySelectorAll('.tilt-effect');
+            tiltCards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -12; 
+                    const rotateY = ((x - centerX) / centerX) * 12;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        }
+
+        // 4. SCROLL REVEAL (Intersection Observer - Works Everywhere)
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -20px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Stop observing once revealed for performance
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. MODAL LOGIC
+        const modal = document.getElementById('dynamic-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function openModal(title, desc) {
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
